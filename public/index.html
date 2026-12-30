@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070f">
+<title>Jeopardy 2026</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+<p class="offline-note" role="status">Tappade kontakten. Ansluter igen …</p>
+
+<form id="join" class="phone" hidden novalidate>
+  <h1 class="logo neon"><span>Jeopardy</span><br><span class="year">2026</span></h1>
+  <div class="field">
+    <label for="name">Vad heter du?</label>
+    <input id="name" type="text" maxlength="16" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
+  </div>
+  <div class="field">
+    <p id="team-label">Välj lag</p>
+    <div id="teams" role="group" aria-labelledby="team-label"></div>
+  </div>
+  <div class="field" id="team-name-field" hidden>
+    <label for="team-name">Vad ska laget heta?</label>
+    <input id="team-name" type="text" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <p class="hint">Du är först i laget, så du bestämmer namnet.</p>
+  </div>
+  <p id="join-error" class="error" role="alert"></p>
+  <button class="primary" type="submit">Gå med</button>
+</form>
+
+<main id="play" class="phone" hidden>
+  <header id="head"></header>
+  <div id="scene"></div>
+</main>
+
+<script src="/js/nosleep.js"></script>
+<script type="module" src="/js/player.js"></script>
+</body>
+</html>

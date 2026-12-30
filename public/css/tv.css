@@ -1,0 +1,102 @@
+/* Allt ritas i 1280 × 720 och skalas sedan upp till TV:ns storlek i tv.js. */
+html, body { height: 100%; overflow: hidden; }
+#stage {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px; padding: 28px; transform-origin: 0 0;
+  display: flex; flex-direction: column; gap: 20px; font-weight: 700; letter-spacing: -.02em; opacity: 0;
+}
+#stage.ready { opacity: 1; }
+#room { position: fixed; inset: 0; opacity: .4; transition: opacity .5s; background: radial-gradient(70% 72% at 50% 30%, rgb(var(--blue) / .5), rgb(var(--blue) / 0)); }
+#room[data-mood='buzz'] { opacity: 1; background: radial-gradient(70% 60% at var(--spot, 34%) 104%, rgb(var(--c) / .42), rgb(var(--c) / 0)); }
+#room[data-mood='party'] { opacity: 1; background: radial-gradient(68% 74% at 50% 42%, rgb(var(--c) / .62), rgb(var(--c) / 0)); }
+#scene { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pill { border-radius: 99px; padding: 7px 18px 8px; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.pill.blue { border: 2px solid rgb(var(--blue)); box-shadow: 0 0 14px rgb(var(--blue) / .5); font-size: 24px; }
+.pill.yellow { background: rgb(var(--yellow)); color: var(--night); box-shadow: 0 0 34px rgb(var(--yellow) / .5); padding: 11px 34px 14px; font-size: 44px; }
+.glow { text-shadow: 0 0 calc(var(--g, 1) * 3px) rgb(var(--c)), 0 0 calc(var(--g, 1) * 12px) rgb(var(--c)), 0 0 calc(var(--g, 1) * 38px) rgb(var(--c)); }
+.answer { color: rgb(var(--yellow)); text-shadow: 0 0 18px rgb(var(--yellow) / .5), 0 0 60px rgb(var(--yellow) / .35); }
+@keyframes ignite { 0% { opacity: .1; } 30% { opacity: .9; } 50% { opacity: .35; } 100% { opacity: 1; } }
+.ignite { animation: ignite .55s; }
+
+/* Lobbyn */
+.lobby { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 60px; padding: 0 28px; }
+.lobby h1 { font-size: 178px; line-height: .95; --c: var(--blue); --g: 2; }
+.lobby h1 .year { color: rgb(var(--yellow)); text-shadow: 0 0 10px rgb(var(--yellow) / .5), 0 0 50px rgb(var(--yellow) / .5); }
+.scan { text-align: center; }
+.scan .qr { width: 316px; height: 316px; padding: 24px; border-radius: 34px; background: rgb(var(--yellow)); box-shadow: 0 0 50px rgb(var(--yellow) / .4); }
+.scan .qr svg { width: 100%; height: 100%; }
+.scan h2 { margin-top: 20px; font-size: 36px; line-height: 1.2; }
+.scan p { font-size: 24px; max-width: 360px; overflow-wrap: anywhere; }
+
+/* Brädet */
+.board { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 64px repeat(5, minmax(0, 1fr)); gap: 12px; }
+.category { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 25px; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; min-width: 0; }
+.category.long { font-size: 20px; }
+.cell {
+  border: 2px solid rgb(var(--blue)); border-radius: 18px; background: #11123a; box-shadow: 0 0 14px rgb(var(--blue) / .5), inset 0 0 18px rgb(var(--blue) / .25);
+  display: flex; align-items: center; justify-content: center; font-size: 54px; line-height: 1; color: rgb(var(--yellow)); text-shadow: 0 0 14px rgb(var(--yellow) / .5);
+}
+.cell.used { border-color: var(--off); background: none; box-shadow: none; }
+
+/* Kortet */
+.top { height: 60px; display: flex; align-items: center; gap: 24px; }
+.top .points { margin-left: auto; font-size: 60px; line-height: 1; text-shadow: 0 0 18px rgb(var(--yellow) / .5); }
+.miss { color: rgb(var(--c)); font-size: 26px; }
+.clue { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-top: 14px; }
+.clue h1 { font-size: 76px; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: break-word; }
+.clue .answer { font-size: 130px; line-height: 1.08; }
+
+/* Rätt, final och vinnare */
+.party { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; }
+.party h1 { font-size: 330px; line-height: .98; white-space: nowrap; --g: 3; }
+.party.with-answer { gap: 14px; }
+.party.with-answer h1 { font-size: 210px; --g: 2.2; }
+.party .answer { font-size: 92px; line-height: 1.1; }
+.party h2 { font-size: 52px; line-height: 1.1; }
+.finale { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 50px; align-items: center; }
+.finale h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.finale h2 { margin-top: 26px; font-size: 26px; }
+.finale .answer { font-size: 130px; line-height: 1.05; white-space: nowrap; }
+.guesses { display: flex; flex-direction: column; gap: 10px; }
+.guesses li { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 70px; padding: 0 24px; border: 3px solid rgb(var(--c) / .35); border-radius: 22px; color: rgb(var(--c)); font-size: 30px; }
+.guesses li .neon { font-size: 38px; }
+.guesses li.best { height: 92px; color: #fff; border-color: rgb(var(--c)); box-shadow: 0 0 29px rgb(var(--c) / .6), inset 0 0 32px rgb(var(--c) / .25); }
+
+/* Lagen */
+#bar { position: relative; flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; height: 96px; transition: height .35s cubic-bezier(.2, .8, .2, 1), grid-template-columns .35s cubic-bezier(.2, .8, .2, 1); }
+#bar[data-mode='lobby'] { height: 178px; }
+#bar[data-mode='buzz0'] { height: 214px; grid-template-columns: minmax(0, 936px) minmax(0, 270px); gap: 18px; }
+#bar[data-mode='buzz1'] { height: 214px; grid-template-columns: minmax(0, 270px) minmax(0, 936px); gap: 18px; }
+.team {
+  position: relative; min-width: 0; overflow: hidden; padding: 0 28px; border: 3px solid rgb(var(--c) / .33); border-radius: 26px; background: var(--night); color: rgb(var(--c));
+  display: flex; align-items: center; gap: 18px; transition: box-shadow .3s, border-color .3s;
+}
+.team .name { font-size: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team .score { margin-left: auto; font-size: 58px; white-space: nowrap; }
+.team .pill { background: rgb(var(--c)); color: var(--night); }
+.team.on { border-color: rgb(var(--c)); color: #fff; box-shadow: 0 0 29px rgb(var(--c) / .6), inset 0 0 32px rgb(var(--c) / .25); }
+.team.on .score { --g: 1.1; text-shadow: 0 0 3px rgb(var(--c)), 0 0 13px rgb(var(--c)), 0 0 42px rgb(var(--c)); }
+.team.off { border-color: rgb(var(--c) / .25); color: var(--dim); }
+.team.off .pill { background: none; border: 2px solid var(--off); color: var(--dim); }
+.team.big { padding: 0 44px; gap: 34px; border-width: 5px; border-radius: 40px; box-shadow: 0 0 47px rgb(var(--c) / .6), inset 0 0 52px rgb(var(--c) / .25); }
+.team.big .who { font-size: 170px; line-height: 1.1; white-space: nowrap; --g: 2; }
+.team.big .first { color: rgb(var(--c)); font-size: 44px; line-height: 1.1; }
+.team.big .side { margin-left: auto; text-align: right; }
+.team.small { padding: 0 32px; border-radius: 40px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+.team .side .name, .team.small .name { font-size: 28px; max-width: 250px; }
+.team .side .score, .team.small .score { margin: 0; font-size: 72px; line-height: 1.1; text-shadow: none; }
+.team.small .name { max-width: 100%; }
+#bar[data-mode='lobby'] .team { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; border-radius: 34px; }
+#bar[data-mode='lobby'] .name { font-size: 42px; max-width: 100%; }
+.players { display: flex; flex-wrap: wrap; gap: 4px 18px; max-height: 66px; overflow: hidden; font-size: 25px; line-height: 1.25; }
+
+/* Konfettin faller in och blir liggande. */
+#confetti { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+#confetti i { position: absolute; border-radius: 99px; background: var(--k); box-shadow: 0 0 12px var(--k); transform: rotate(var(--r)); animation: fall var(--t) cubic-bezier(.2, .6, .3, 1) var(--d) backwards; }
+@keyframes fall { from { transform: translateY(-820px) rotate(calc(var(--r) + 620deg)); } }
+
+#unlock {
+  position: fixed; left: 50%; top: 16px; transform: translateX(-50%); min-height: 48px; padding: 8px 24px; border-radius: 99px;
+  background: var(--raised); font-weight: 700; font-size: 18px; transition: opacity .2s;
+}
+/* Efter lobbyn syns knappen bara när någon rör musen, så att den inte täcker brädet. */
+body[data-phase]:not([data-phase='lobby'], .mouse) #unlock:not(:focus-visible) { opacity: 0; pointer-events: none; }

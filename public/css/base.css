@@ -1,0 +1,74 @@
+@font-face {
+  font-family: 'Tilt Neon';
+  src: url('../fonts/tilt-neon-latin-ext-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Tilt Neon';
+  src: url('../fonts/tilt-neon-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('../fonts/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('../fonts/familjen-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+/* Det som lyser är det som gäller: tänt lag, öppna kort och knappar som går att trycka på. */
+:root {
+  --night: #08070f;
+  --panel: #12111f;
+  --raised: #211f38;
+  --off: #2a2845;
+  --dim: #8c89b5;
+  --blue: 91 102 255;
+  --yellow: 246 255 87;
+  --pink: 255 61 154;
+  --cyan: 43 235 255;
+  --green: 61 255 154;
+  --orange: 255 106 43;
+  --c: var(--blue);
+  --sans: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --neon: 'Tilt Neon', 'Familjen Grotesk', sans-serif;
+  color-scheme: dark;
+}
+[data-team='0'] { --c: var(--pink); }
+[data-team='1'] { --c: var(--cyan); }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: #fff; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
+button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+svg { display: block; }
+
+.neon { font-family: var(--neon); font-weight: 400; letter-spacing: 0; }
+.points { font-family: var(--neon); font-weight: 400; letter-spacing: 0; color: rgb(var(--yellow)); }
+
+.offline-note {
+  position: fixed; inset: 0 0 auto; z-index: 10; padding: calc(10px + env(safe-area-inset-top)) 16px 11px;
+  background: rgb(var(--orange)); color: var(--night); font-weight: 700; font-size: 17px; text-align: center;
+  transform: translateY(-101%); visibility: hidden; transition: transform .2s, visibility .2s;
+}
+/* En kort blink vid återuppkoppling ska inte synas. */
+.offline .offline-note { transform: none; visibility: visible; transition-delay: .8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
