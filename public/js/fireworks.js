@@ -9,21 +9,24 @@ const between = (low, high) => low + Math.random() * (high - low);
 let team = null;
 let request, canvas, context, width, colors, shells, began, next;
 
+// Svarar om det blir fyrverkerier, så att TV-sidan vet om den ska visa konfetti i stället.
 export function fireworks(element, winner) {
-  if (winner === team) return;
+  const show = winner !== null && !calm.matches;
+  if (winner === team) return show;
   team = winner;
   cancelAnimationFrame(request);
   canvas = element;
   context = canvas.getContext('2d');
   resize();
-  if (team === null || calm.matches) return;
+  if (!show) return false;
   const style = getComputedStyle(document.documentElement);
   const color = name => `rgb(${style.getPropertyValue(name).trim().split(/\s+/).join(',')})`;
   const own = color(team === 1 ? '--cyan' : '--pink');
-  colors = [own, own, color('--yellow'), color('--lime'), '#fff'];
+  colors = [own, own, color('--yellow'), color('--green'), '#fff'];
   shells = [];
   began = next = performance.now() / 1000;
   request = requestAnimationFrame(frame);
+  return true;
 }
 
 // Att ändra storleken tömmer också bilden. 1080 rader räcker även på en 4K-TV.

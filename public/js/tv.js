@@ -232,12 +232,12 @@ function render() {
 
   if (draw(scene, sceneFor())) fit(scene);
 
-  const party = winner === null || (phase === 'final') ? '' : `${phase}-${winner}`;
+  const burning = fireworks($('fireworks'), phase === 'winner' && winner !== 'x' ? winner : null);
+  const party = winner === null || phase === 'final' || burning ? '' : `${phase}-${winner}`;
   if ($('confetti').dataset.party !== party) {
     $('confetti').dataset.party = party;
     draw($('confetti'), party ? html`${confetti(winner)}` : html``);
   }
-  fireworks($('fireworks'), phase === 'winner' && winner !== 'x' ? winner : null);
   stage.classList.add('ready');
 }
 

@@ -13,7 +13,7 @@ body[data-glow='high'] { background: radial-gradient(360px 480px at 50% 48%, rgb
 #join { gap: 22px; }
 .logo { font-size: min(76px, 19.5vw); line-height: 1; margin: 6px 0 2px; }
 .logo span { text-shadow: 0 0 4px rgb(var(--blue)), 0 0 17px rgb(var(--blue)), 0 0 53px rgb(var(--blue)); }
-.logo .year { color: rgb(var(--lime)); text-shadow: 0 0 6px rgb(var(--lime) / .5), 0 0 26px rgb(var(--lime) / .5); }
+.logo .year { color: rgb(var(--green)); text-shadow: 0 0 6px rgb(var(--green) / .5), 0 0 26px rgb(var(--green) / .5); }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label, #team-label { font-weight: 700; }
 input {
