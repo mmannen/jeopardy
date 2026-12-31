@@ -112,7 +112,7 @@ const teamsEditor = () => state.teams.map((t, i) => html`<section class="people"
 const ruleNotes = [
   () => 'Ett lag väljer ett kort. Den som trycker först på sin telefon får svara. Den som svarar rätt väljer nästa kort till sitt lag.',
   () => 'Svaret måste vara en fråga, till exempel ”Vad är Stockholm?”. Annars räknas det som fel.',
-  () => 'Rätt ger poängen på kortet. Fel ger lika många minuspoäng och låser hela laget, och då får det andra laget chansen.',
+  () => 'Rätt ger poängen på kortet. Fel ger lika många minuspoäng, och turen går till det andra laget. Så går det fram och tillbaka tills någon svarar rätt eller du avslutar kortet.',
   points => `Alla skriver ett tal på telefonen. Laget som är närmast får ${number(points)} poäng. Ingen kan förlora poäng.`
 ];
 
@@ -156,29 +156,28 @@ function boardPage() {
 
 function cardPage() {
   const { card, teams } = state;
-  const { buzz, locked, open, value } = card;
+  const { buzz, locked, misses, open, value } = card;
   let status;
   if (buzz) {
     status = html`<div class="now on" data-team="${buzz.team}"><b>${buzz.name} svarar</b><p>${teams[buzz.team].label} var först</p></div>`;
   } else if (card.answerShown) {
     status = html`<div class="now idle"><b>Svaret visas på TV:n</b><p>Ingen kan trycka längre.</p></div>`;
-  } else if (!open.length) {
-    status = html`<div class="now idle"><b>Båda lagen svarade fel</b><p>Visa svaret eller gå till brädet.</p></div>`;
   } else {
     status = html`<div class="now idle"><b>Väntar på ett tryck</b><p>${locked.length ? `Bara ${teams[open[0]].label} kan svara nu.` : 'Båda lagen kan svara.'}</p></div>`;
   }
-  const done = !buzz && !open.length;
+  const done = !buzz && card.answerShown;
   return html`
     <div class="row"><span class="pill">${card.category}</span><span class="points" style="font-size:34px;line-height:1.1">${value}</span></div>
     <p class="clue">${card.clue || 'Den här frågan är inte skriven än.'}</p>
     ${secret(card.answer)}
-    ${status}
+    <div class="controls">${status}
     ${!done && html`<div class="judge">
       <button type="button" style="--k:var(--green)" data-do="judge" data-right="1" data-buzz="${buzz?.id}" ${buzz ? '' : 'disabled'}>${icon('check', 40, 3.2)}<span><b>Rätt</b><span>${signed(value)} poäng</span></span></button>
       <button type="button" style="--k:var(--orange)" data-do="judge" data-buzz="${buzz?.id}" ${buzz ? '' : 'disabled'}>${icon('cross', 40, 3.2)}<span><b>Fel</b><span>${signed(-value)} poäng</span></span></button>
     </div>`}
     <div class="bottom">${showAnswerButton()}
-      <div class="pair">${undoButton()}<button type="button" class="wide ${done ? 'yellow' : ''}" data-do="toBoard" ${buzz ? 'disabled' : ''}>${done ? 'Till brädet' : 'Stäng kortet'}</button></div></div>`;
+      <div class="pair">${undoButton()}<button type="button" class="wide ${done ? 'yellow' : ''}" data-do="toBoard">Avsluta kortet
+        <small>${misses.length ? 'Minus står kvar' : 'Ingen får poäng'}</small></button></div></div></div>`;
 }
 
 function resultPage() {

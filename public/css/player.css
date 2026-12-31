@@ -71,6 +71,7 @@ input {
 
 .foot { min-height: 58px; padding: 0 6px; text-align: center; }
 .foot b { display: block; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+.foot p { text-wrap: balance; }
 .foot em { font-style: normal; color: rgb(var(--c)); }
 .link { min-height: 48px; margin: 6px auto 0; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 

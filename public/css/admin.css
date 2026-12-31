@@ -15,6 +15,8 @@ body { background: var(--night); font-weight: 500; font-size: 17px; line-height:
 .wide small { display: block; margin-top: 2px; font-weight: 500; font-size: 14px; color: #c5c3de; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .small { min-height: 46px; font-size: 16px; }
 .yellow { min-height: 64px; background: rgb(var(--yellow)); color: var(--night); font-size: 22px; box-shadow: 0 0 22px rgb(var(--yellow) / .35); }
+.yellow small { color: inherit; }
+.pair .yellow { font-size: 18px; }
 .danger { color: #ff9a70; }
 button:disabled { opacity: .4; box-shadow: none; }
 button:not(:disabled):active { filter: brightness(1.25); }
@@ -41,6 +43,14 @@ textarea { display: block; resize: vertical; }
 .step { height: 50px; border-radius: 18px; background: var(--raised); font-weight: 700; font-size: 26px; line-height: 1; }
 
 /* Döm svaret */
+.controls { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+/* Knapparna ligger alltid kvar längst ner. Är frågan lång är det bara den som rullar. */
+@media (min-height: 560px) {
+  .controls {
+    position: sticky; bottom: 0; background: var(--night); box-shadow: 0 -10px 14px var(--night);
+    margin-bottom: calc(-20px - env(safe-area-inset-bottom)); padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
 .clue { font-size: 21px; }
 .secret { padding-top: 16px; border-top: 2px solid var(--raised); }
 .secret .row { font-weight: 600; font-size: 16px; }
@@ -55,6 +65,10 @@ textarea { display: block; resize: vertical; }
 .judge button { height: 168px; padding: 20px 22px; border-radius: 32px; background: rgb(var(--k)); color: var(--night); box-shadow: 0 0 22px rgb(var(--k) / .4); font-weight: 700; text-align: left; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
 .judge button b { display: block; font-size: 42px; line-height: 1; letter-spacing: -.04em; }
 .judge button span span { display: block; margin-top: 4px; font-size: 20px; line-height: 1.2; white-space: nowrap; }
+@media (max-height: 760px) {
+  .judge button { position: relative; height: 108px; padding: 14px 18px; border-radius: 26px; justify-content: flex-end; }
+  .judge button svg { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; }
+}
 .judge button:disabled { background: var(--panel); color: var(--dim); opacity: 1; box-shadow: none; }
 .guesses { display: flex; flex-direction: column; gap: 6px; }
 .guesses li { min-height: 46px; padding: 8px 16px; border: 2px solid rgb(var(--c) / .5); border-radius: 16px; color: rgb(var(--c)); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 12px; }

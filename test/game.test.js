@@ -104,7 +104,7 @@ test('rätt svar ger poäng och laget väljer nästa kort', () => {
   assert.deepEqual(game.round.used, ['5-2']);
 });
 
-test('fel svar ger minuspoäng, låser hela laget och ger det andra laget chansen', () => {
+test('fel svar ger minuspoäng, och turen går fram och tillbaka mellan lagen', () => {
   const { game, lisa, sara, ali, admin, judge } = setup();
   admin('open', { c: 0, i: 4 });
   game.buzz(sara);
@@ -114,9 +114,33 @@ test('fel svar ger minuspoäng, låser hela laget och ger det andra laget chanse
   assert.equal(game.buzz(lisa), true);
   judge(false);
   assert.deepEqual(game.round.scores, [-500, -500]);
-  assert.deepEqual(game.publicView().card.open, []);
+  assert.equal(game.buzz(lisa), false, 'laget som svarade fel senast är låst');
+  assert.equal(game.buzz(ali), true, 'första laget får försöka igen');
+  judge(false);
+  assert.deepEqual(game.round.scores, [-500, -1000], 'varje fel kostar');
+  assert.deepEqual(game.publicView().card.open, [0]);
+  game.buzz(lisa);
+  judge(true);
+  assert.deepEqual(game.round.scores, [0, -1000]);
+});
+
+test('spelledaren kan alltid avsluta kortet, och poängen står kvar', () => {
+  const { game, lisa, sara, admin, judge, undo } = setup();
+  admin('open', { c: 0, i: 0 });
   admin('toBoard');
+  assert.equal(game.round.phase, 'board');
+  assert.deepEqual(game.round.scores, [0, 0], 'ingen svarade, så ingen får poäng');
+
+  admin('open', { c: 0, i: 1 });
+  game.buzz(sara);
+  judge(false);
+  game.buzz(lisa);
+  admin('toBoard');
+  assert.equal(game.round.phase, 'board', 'går även när någon har tryckt');
+  assert.deepEqual(game.round.scores, [0, -200], 'minus står kvar');
   assert.equal(game.round.picking, 0, 'samma lag väljer igen');
+  undo();
+  assert.equal(game.round.card.buzz.name, 'Lisa');
 });
 
 test('ett dubbeltryck på Fel dömer inte nästa person', () => {

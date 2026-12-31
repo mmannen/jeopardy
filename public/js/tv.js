@@ -82,8 +82,9 @@ const rulePages = [
     <p>Siffran på kortet är det ni spelar om. Så här blir det med 300:</p>
     <div class="outcomes">
       <div style="--c:var(--green)"><h2>${icon('check', 40, 3.4)}Rätt svar</h2><strong class="neon glow">+300</strong><p>Laget får poängen och väljer nästa kort.</p></div>
-      <div style="--c:var(--orange)"><h2>${icon('cross', 40, 3.4)}Fel svar</h2><strong class="neon glow">−300</strong><p>Laget låses, och det andra får chansen.</p></div>
+      <div style="--c:var(--orange)"><h2>${icon('cross', 40, 3.4)}Fel svar</h2><strong class="neon glow">−300</strong><p>Varje fel ger minus, och turen går över.</p></div>
     </div>
+    <p>Det går fram och tillbaka tills någon svarar rätt eller spelledaren avslutar kortet.</p>
   </div>`,
 
   // Avstånden på linjen stämmer med talen: ett steg är 0,75 %.

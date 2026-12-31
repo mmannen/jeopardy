@@ -100,11 +100,9 @@ function scene() {
     if (card.buzz) {
       const first = html`${colored(card.buzz.name, card.buzz.team)} hann före`;
       if (card.buzz.team === mine) return locked(first, 'Ditt lag svarar nu.');
-      return locked(first, card.locked.includes(mine)
-        ? 'Ert lag har redan svarat på det här kortet.'
-        : `Svarar ${opponent} fel får ni chansen.`);
+      return locked(first, `Svarar ${opponent} fel får ni chansen${card.locked.includes(mine) ? ' igen' : ''}.`);
     }
-    return locked('Ert lag svarade fel', card.locked.length === 2 ? 'Ingen kan svara på kortet längre.' : `Nu har ${opponent} chansen.`);
+    return locked('Ert lag svarade fel', `Svarar ${opponent} också fel är det er tur igen.`);
   }
 
   if (phase === 'result') {

@@ -35,8 +35,8 @@ Frågorna sparas i `data/`, som inte följer med till GitHub. Lägg inte in de r
 - Sex kategorier med fem kort var, 100–500 poäng.
 - Svaret måste vara en fråga, till exempel ”Vad är Stockholm?”. Annars räknas det som fel.
 - Rätt ger kortets poäng, och laget väljer nästa kort.
-- Fel ger minuspoäng och låser hela laget på det kortet. Det andra laget får chansen.
-- Svarar ingen rätt väljer samma lag igen.
+- Fel ger minuspoäng, och turen går till det andra laget. Så går det fram och tillbaka, och varje fel kostar.
+- Spelledaren kan alltid avsluta kortet. Då får ingen poäng, men minuspoäng från felsvar står kvar. Samma lag väljer igen.
 - I finalen gissar alla på ett tal. Det lag som är närmast får poängen, och ingen kan förlora några.
 - Spelledaren kan alltid ångra, ändra poäng och byta vilket lag som väljer.
 
