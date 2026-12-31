@@ -97,7 +97,7 @@ function lobbyPage() {
       <small>${missing() ? `${missing()} av 30 kort är inte klara` : 'Alla 30 kort är klara'}</small></button>
     <div class="bottom">
       ${empty.length > 0 && html`<p>${empty.length === 2 ? 'Ingen har gått med än.' : `${empty[0].label} har inga spelare än.`}</p>`}
-      <button type="button" class="wide yellow" data-do="start">Starta spelet</button>
+      <button type="button" class="wide yellow" data-do="start">Gå till reglerna</button>
     </div>`;
 }
 
@@ -107,6 +107,32 @@ const teamsEditor = () => state.teams.map((t, i) => html`<section class="people"
     <button type="button" class="small" data-do="movePlayer" data-id="${p.id}" aria-label="Flytta ${p.name} till andra laget">Byt lag</button>
     <button type="button" class="small remove" data-do="removePlayer" data-id="${p.id}" data-ask="Ta bort ${p.name} från spelet?" aria-label="Ta bort ${p.name}">${icon('cross', 20, 3)}</button></li>`)}
     ${!t.players.length && html`<li>Inga spelare än</li>`}</ul></section>`);
+
+// Stöd för dig som läser högt. Samma ordning som RULES i lib/game.js.
+const ruleNotes = [
+  () => 'Ett lag väljer ett kort. Den som trycker först på sin telefon får svara. Den som svarar rätt väljer nästa kort till sitt lag.',
+  () => 'Svaret måste vara en fråga, till exempel ”Vad är Stockholm?”. Annars räknas det som fel.',
+  () => 'Rätt ger poängen på kortet. Fel ger lika många minuspoäng och låser hela laget, och då får det andra laget chansen.',
+  points => `Alla skriver ett tal på telefonen. Laget som är närmast får ${number(points)} poäng. Ingen kan förlora poäng.`
+];
+
+function rulesPage() {
+  const { step, titles, finalPoints } = state.rules;
+  const last = step === titles.length - 1;
+  return html`
+    <div class="row"><h1 class="title">Regler</h1><span class="pill">${step + 1} av ${titles.length}</span></div>
+    <div class="now idle"><p>På TV:n nu</p><b>${titles[step]}</b></div>
+    <p class="clue">${ruleNotes[step](finalPoints)}</p>
+    <div class="bottom">
+      ${!last && html`<button type="button" class="wide" data-do="play">Hoppa över reglerna</button>`}
+      ${step
+    ? html`<button type="button" class="wide" data-do="rules" data-step="${step - 1}">Tillbaka</button>`
+    : html`<button type="button" class="wide" data-do="toLobby">Tillbaka till lobbyn</button>`}
+      ${last
+    ? html`<button type="button" class="wide yellow" data-do="play">Starta spelet</button>`
+    : html`<button type="button" class="wide yellow" data-do="rules" data-step="${step + 1}">Nästa: ${titles[step + 1]}</button>`}
+    </div>`;
+}
 
 function boardPage() {
   const left = 30 - state.used.length;
@@ -297,7 +323,7 @@ function render() {
   }
   // Rita inte om medan ett lagnamn skrivs.
   if (document.activeElement?.dataset?.rename !== undefined) return;
-  const pages = { lobby: lobbyPage, board: boardPage, card: cardPage, result: resultPage, final: finalPage, winner: winnerPage };
+  const pages = { lobby: lobbyPage, rules: rulesPage, board: boardPage, card: cardPage, result: resultPage, final: finalPage, winner: winnerPage };
   draw(view, html`${page === 'people' ? peoplePage() : pages[state.phase]()}`);
 }
 view.addEventListener('keydown', event => {
@@ -334,6 +360,7 @@ view.addEventListener('click', event => {
   if (!dataset.do || (dataset.ask && !confirm(dataset.ask))) return;
   const team = Number(dataset.t);
   const details = {
+    rules: () => ({ step: Number(dataset.step) }),
     open: () => ({ c: Number(dataset.c), i: Number(dataset.i) }),
     judge: () => ({ buzzId: dataset.buzz, right: dataset.right === '1' }),
     picking: () => ({ team }),

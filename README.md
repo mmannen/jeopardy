@@ -2,9 +2,9 @@
 
 Jeopardy för fest. Brädet visas på TV:n, varje spelare har en svarsknapp på sin telefon och spelledaren styr från sin egen telefon.
 
-- **TV:n** visar brädet, ledtråden, vem som tryckte först och poängen.
+- **TV:n** visar reglerna, brädet, ledtråden, vem som tryckte först och poängen.
 - **Lagen** går med via en QR-kod. Den som är först i laget väljer lagnamnet. Knappen tänds när ett kort öppnas, och den som trycker först får svara.
-- **Spelledaren** väljer kort, ser det rätta svaret och dömer rätt eller fel. Svaret skickas aldrig till TV:n eller spelarna förrän spelledaren väljer att visa det.
+- **Spelledaren** bläddrar genom reglerna, väljer kort, ser det rätta svaret och dömer rätt eller fel. Svaret skickas aldrig till TV:n eller spelarna förrän spelledaren väljer att visa det.
 
 ## Starta
 
@@ -20,6 +20,7 @@ I terminalen står tre adresser, din spelledarkod och en QR-kod till din egen te
 1. Öppna `http://localhost:3000/tv` på datorn och klicka på **Helskärm och ljud**.
 2. Skanna QR-koden i terminalen med din egen telefon. Då blir du spelledare. Koden visar rätt svar, så låt ingen annan skanna den.
 3. Låt spelarna skanna QR-koden på TV:n. Telefonerna måste vara på samma wifi som datorn.
+4. Tryck på **Gå till reglerna** när alla är med. TV:n visar en guide i fyra sidor som du bläddrar i från telefonen. Har alla spelat förut kan du hoppa över den.
 
 Kommer telefonerna inte fram? Kolla att de inte är på ett gästnät, och att datorns brandvägg släpper in anslutningar till Node.
 
@@ -32,6 +33,7 @@ Frågorna sparas i `data/`, som inte följer med till GitHub. Lägg inte in de r
 ## Regler
 
 - Sex kategorier med fem kort var, 100–500 poäng.
+- Svaret måste vara en fråga, till exempel ”Vad är Stockholm?”. Annars räknas det som fel.
 - Rätt ger kortets poäng, och laget väljer nästa kort.
 - Fel ger minuspoäng och låser hela laget på det kortet. Det andra laget får chansen.
 - Svarar ingen rätt väljer samma lag igen.

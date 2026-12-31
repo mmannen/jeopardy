@@ -1,5 +1,6 @@
-import { connect, draw, html, number, signed, trusted } from './shared.js';
+import { connect, draw, html, icon, number, signed, trusted } from './shared.js';
 import { play, unlockSound } from './sound.js';
+import { fireworks } from './fireworks.js';
 
 const $ = id => document.getElementById(id);
 const VALUES = [100, 200, 300, 400, 500];
@@ -49,8 +50,58 @@ function soundFor(before, now) {
   else if ((now.card?.misses.length ?? 0) > (before.card?.misses.length ?? 0)) play('wrong');
   // Ångrar spelledaren en dom kommer samma tryck tillbaka, och då ska det vara tyst.
   else if (buzzed && before.card?.open.length && now.card.misses.length === before.card.misses.length) play('buzz', now.card.buzz.team);
+  else if (now.rules && now.rules.step !== before.rules?.step) play('open');
   else if ((now.phase === 'card' && before.phase === 'board') || (now.phase === 'final' && before.phase === 'board')) play('open');
 }
+
+// ---------- Reglerna ----------
+
+// En sida per titel i RULES i lib/game.js, i samma ordning.
+const rulePages = [
+  () => html`<ol class="how">
+    <li><div class="show mini">${[200, 300].map(value => state.categories.slice(0, 3).map((_, c) => html`
+        <div class="cell neon ${value === 300 && c === 1 ? 'picked' : ''}">${value}</div>`))}</div>
+      <h2><b class="neon">1</b>Välj ett kort</h2><p>Laget som svarar rätt väljer nästa kort.</p></li>
+    <li><div class="show"><div class="phone"><div class="neon">Svara</div></div></div>
+      <h2><b class="neon">2</b>Tryck på telefonen</h2><p>Knappen tänds när kortet syns på TV:n.</p></li>
+    <li><div class="show"><div class="turn neon glow">Din tur</div></div>
+      <h2><b class="neon">3</b>Först får svara</h2><p>Säg svaret högt. Spelledaren dömer.</p></li>
+  </ol>`,
+
+  () => html`<div class="ask">
+    <div class="says"><span>På TV:n står det</span><b>Den här staden är Sveriges huvudstad.</b></div>
+    <div class="answers">
+      <div class="bad">${icon('cross', 58, 3.2)}<b>Stockholm</b></div>
+      <div class="good">${icon('check', 70, 3.2)}<b class="neon">Vad är Stockholm?</b></div>
+    </div>
+    <p>Börja med <b>Vad är</b> eller <b>Vem är</b>. Annars räknas det som fel.</p>
+  </div>`,
+
+  () => html`<div class="worth">
+    <div class="ladder">${VALUES.map(value => html`<div class="cell neon ${value === 300 ? 'picked' : ''}">${value}</div>`)}</div>
+    <p>Siffran på kortet är det ni spelar om. Så här blir det med 300:</p>
+    <div class="outcomes">
+      <div style="--c:var(--green)"><h2>${icon('check', 40, 3.4)}Rätt svar</h2><strong class="neon glow">+300</strong><p>Laget får poängen och väljer nästa kort.</p></div>
+      <div style="--c:var(--orange)"><h2>${icon('cross', 40, 3.4)}Fel svar</h2><strong class="neon glow">−300</strong><p>Laget låses, och det andra får chansen.</p></div>
+    </div>
+  </div>`,
+
+  // Avstånden på linjen stämmer med talen: ett steg är 0,75 %.
+  ({ finalPoints }) => html`<div class="closest">
+    <p>Alla skriver ett tal på telefonen. Laget som är närmast får <b class="points">${number(finalPoints)}</b> poäng.</p>
+    <div class="line">
+      <i></i>
+      <div class="pin near" data-team="0" style="left:30%"><b class="neon glow">80</b><span>Närmast!</span></div>
+      <div class="pin right" style="left:45%"><b class="neon">100</b><span>Rätt svar</span></div>
+      <div class="pin" data-team="1" style="left:82.5%"><b class="neon">150</b><span>För långt bort</span></div>
+    </div>
+    <p>Här kan ingen förlora poäng.</p>
+  </div>`
+];
+
+const rulesScene = ({ step, titles, finalPoints }) => html`<div class="rules">
+  <header><h1>${titles[step]}</h1><div class="dots" role="img" aria-label="Sida ${step + 1} av ${titles.length}">${titles.map((_, i) => html`<i class="${i === step ? 'on' : ''}"></i>`)}</div></header>
+  ${rulePages[step]({ finalPoints })}</div>`;
 
 // ---------- Scenen ----------
 
@@ -64,6 +115,8 @@ function sceneFor() {
         <h2>Skanna och gå med</h2><p>${info.joinUrl.replace(/^https?:\/\//, '')}</p></div>`}
     </div>`;
   }
+
+  if (phase === 'rules') return rulesScene(state.rules);
 
   if (phase === 'board') {
     return html`<div class="board">
@@ -122,6 +175,7 @@ function teamBox(t) {
     return { look: name ? 'on' : '', body: html`<div class="name">${name || 'Ledigt lag'}</div>
       <div class="players">${players.length ? players.map(p => html`<span>${p.name}</span>`) : 'Först in väljer namn'}</div>` };
   }
+  if (phase === 'rules') return box(t === picking ? 'on' : '', t === picking && 'Börjar');
   if (phase === 'board') return box(t === picking ? 'on' : '', t === picking && 'Väljer kort');
   if (phase === 'card') {
     if (card.buzz?.team === t) {
@@ -183,6 +237,7 @@ function render() {
     $('confetti').dataset.party = party;
     draw($('confetti'), party ? html`${confetti(winner)}` : html``);
   }
+  fireworks($('fireworks'), phase === 'winner' && winner !== 'x' ? winner : null);
   stage.classList.add('ready');
 }
 

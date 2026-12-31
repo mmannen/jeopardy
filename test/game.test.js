@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Game, checkQuestions, parseNumber } from '../lib/game.js';
+import { Game, RULES, checkQuestions, parseNumber } from '../lib/game.js';
 
 const questions = () => checkQuestions({
   categories: Array.from({ length: 6 }, (_, c) => ({
@@ -19,6 +19,7 @@ function setup() {
   const judge = right => admin('judge', { buzzId: game.round.card.buzz.id, right });
   const undo = () => admin('undo', { id: game.adminView().undo.id });
   admin('start');
+  admin('play');
   return { game, lisa, sara, ali, admin, judge, undo };
 }
 
@@ -41,6 +42,44 @@ test('namn måste vara ifyllda och unika', () => {
 test('det går inte att byta lag själv när spelet har börjat', () => {
   const { game, lisa } = setup();
   assert.throws(() => game.join({ name: 'Lisa', team: 1, playerId: lisa.id, token: lisa.token }), /spelledaren/);
+});
+
+test('reglerna visas innan brädet, och spelledaren bläddrar', () => {
+  const { game, lisa, admin, undo } = setup();
+  admin('restart', {});
+  admin('picking', { team: 1 });
+  admin('start');
+  assert.equal(game.tvView().phase, 'rules');
+  assert.deepEqual(game.tvView().rules, { step: 0, titles: RULES, finalPoints: 1000 });
+  admin('open', { c: 0, i: 0 });
+  assert.equal(game.round.card, null, 'inga kort går att öppna än');
+  assert.equal(game.buzz(lisa), false);
+
+  admin('rules', { step: 1 });
+  admin('rules', { step: 1 });
+  assert.equal(game.tvView().rules.step, 1, 'ett dubbeltryck hoppar inte över en sida');
+  for (const step of [-1, RULES.length, 1.5, '2', undefined]) admin('rules', { step });
+  assert.equal(game.tvView().rules.step, 1);
+
+  admin('toLobby');
+  assert.equal(game.tvView().phase, 'lobby');
+  admin('start');
+  assert.equal(game.tvView().rules.step, 0);
+  admin('rules', { step: 3 });
+  admin('play');
+  assert.equal(game.tvView().phase, 'board');
+  assert.equal(game.tvView().rules, undefined);
+  assert.equal(game.round.picking, 1, 'valet från lobbyn är kvar');
+  undo();
+  assert.equal(game.tvView().rules.step, 3, 'ångra går tillbaka till reglerna');
+});
+
+test('regelknapparna gör ingenting mitt i spelet', () => {
+  const { game, admin } = setup();
+  admin('open', { c: 0, i: 0 });
+  for (const name of ['start', 'toLobby', 'play']) admin(name);
+  admin('rules', { step: 2 });
+  assert.equal(game.publicView().phase, 'card');
 });
 
 test('knappen är död tills ett kort är öppet, och bara den första räknas', () => {

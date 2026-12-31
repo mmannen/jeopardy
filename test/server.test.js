@@ -74,6 +74,8 @@ test('ett helt kort: gå med, öppna, trycka, döma, och svaret läcker inte', a
   await tv.state(s => s.teams[0].name === 'Glittergänget' && s.teams[1].name === 'Team Mogga');
 
   admin.send({ t: 'admin', do: 'start' });
+  await Promise.all([tv, lisa, sara].map(c => c.state(s => s.phase === 'rules')));
+  admin.send({ t: 'admin', do: 'play' });
   admin.send({ t: 'admin', do: 'open', c: 5, i: 2 });
   await Promise.all([lisa, sara].map(c => c.state(s => s.me?.canBuzz)));
   assert.equal((await tv.state(s => s.card)).state.card.clue, 'Vem gjorde burken?');

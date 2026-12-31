@@ -75,6 +75,11 @@ function scene() {
       <button type="button" class="link" data-do="edit">Byt namn eller lag</button>`);
   }
 
+  if (phase === 'rules') {
+    return dark(html`${sign('Kolla', 'på TV:n')}
+      ${foot('Nu går vi igenom reglerna', 'Spelet börjar strax.')}`);
+  }
+
   if (phase === 'board') {
     return dark(html`${sign('Vänta', 'Snart dags')}
       ${foot(picking === mine ? 'Ert lag väljer kort' : `${opponent} väljer kort`, 'Knappen tänds när kortet syns på TV:n.')}`);
