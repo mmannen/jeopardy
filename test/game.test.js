@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { Game, checkQuestions, parseNumber } from '../lib/game.js';
 
 const questions = () => checkQuestions({
@@ -257,4 +258,10 @@ test('ett sparat spel börjar om när frågefilen har fått färre kort', () => 
   assert.equal(again.publicView().phase, 'lobby');
   assert.deepEqual(again.round.used, []);
   assert.equal(Object.keys(again.players).length, 3);
+});
+
+test('frågorna som följer med är kompletta och inget kapas', async () => {
+  const file = JSON.parse(await readFile(new URL('../fragor.json', import.meta.url), 'utf8'));
+  assert.deepEqual(checkQuestions(file), file);
+  for (const card of file.categories.flatMap(c => c.cards)) assert.ok(card.clue && card.answer);
 });

@@ -25,9 +25,11 @@ Kommer telefonerna inte fram? Kolla att de inte är på ett gästnät, och att d
 
 ## Frågorna
 
-Tryck på **Frågor** på spelledarsidan för att skriva kategorier, ledtrådar, svar och finalfråga. Allt sparas direkt. Med **Exportera fil** och **Importera fil** kan du spara frågorna eller flytta dem till en annan dator. Formen på filen finns i `fragor.exempel.json`.
+Frågorna i `fragor.json` laddas automatiskt när spelet startar första gången. Filen innehåller svaren, så öppna den inte om du ska vara med och spela.
 
-Frågorna sparas i `data/`, som inte följer med till GitHub. Lägg inte in de riktiga frågorna i repot om det är öppet, för då kan alla läsa svaren.
+Tryck på **Frågor** på spelledarsidan för att skriva kategorier, ledtrådar, svar och finalfråga. Allt sparas direkt. Med **Exportera fil** och **Importera fil** kan du spara frågorna eller flytta dem till en annan dator. En tom mall finns i `fragor.exempel.json`.
+
+Ändringar sparas i `data/fragor.json` på datorn och gäller före `fragor.json`. Mappen `data/` följer inte med till GitHub.
 
 ## Regler
 

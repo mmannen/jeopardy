@@ -1,0 +1,93 @@
+{
+  "categories": [
+    {
+      "name": "Film",
+      "cards": [
+        {
+          "clue": "I Sunrise on the Reaping hålls de 50:e Hungerspelen. På grund av en specialregel måste varje distrikt skicka så här många ungdomar till arenan.",
+          "answer": "Vad är fyra?"
+        },
+        {
+          "clue": "Dokumentären You Can See Everything från 2026 följer Elizabeth Holmes dagarna innan hon hamnar i fängelse. Hon dömdes för att ha lurat investerare med den här uppfinningen, som inte fungerade som hon lovat.",
+          "answer": "Vad är en blodmaskin?"
+        },
+        {
+          "clue": "Av alla filmer som kom ut 2026 är den här en av de högst rankade på IMDb. Med 8,3 i betyg hamnar den på plats två efter You Can See Everything.",
+          "answer": "Vad är The Odyssey?"
+        },
+        {
+          "clue": "Den här svenska skådespelaren tog emot en Golden Globe i januari 2026 för rollen som en pappa som svikit sin familj.",
+          "answer": "Vem är Stellan Skarsgård?"
+        }
+      ]
+    },
+    {
+      "name": "Musik",
+      "cards": [
+        {
+          "clue": "Den här artisten från Puerto Rico var mest lyssnad i världen på Spotify 2026.",
+          "answer": "Vem är Bad Bunny?"
+        },
+        {
+          "clue": "Zara Larssons \"Lush Life\" fick nytt liv 2026 tack vare en viral dans. Det här året släpptes låten första gången.",
+          "answer": "Vad är 2015?"
+        },
+        {
+          "clue": "Billie Eilish vann en Grammy för Årets låt 2026 med den här låten från albumet Hit Me Hard and Soft, som släpptes 2024.",
+          "answer": "Vad är \"Wildflower\"?"
+        },
+        {
+          "clue": "Dolly Parton gick bort i augusti 2026. Hon var känd för låtar som \"Jolene\" och \"I Will Always Love You\". Det här är namnet på albumet där båda låtarna finns.",
+          "answer": "Vad är Jolene?"
+        }
+      ]
+    },
+    {
+      "name": "Sverige",
+      "cards": [
+        {
+          "clue": "Den här radioprofilen skapade rubriker i november 2026, när ett videoklipp spreds där han säger \"du har särat på benen hela ditt liv\".",
+          "answer": "Vem är David Druid?"
+        },
+        {
+          "clue": "När Zoégas och Rörstrand firade jubileum tillsammans 2026 blev en kaffeburk årets hype. Den pryds av det här klassiska porslinsmönstret med blå blommor, vars namn är franska för \"min vän\".",
+          "answer": "Vad är Mon Amie?"
+        },
+        {
+          "clue": "Felicia vann Melodifestivalen 2026 med \"My System\" och fick tävla för Sverige i Eurovision i Wien. På den här platsen slutade hon i finalen.",
+          "answer": "Vad är 20:e plats?"
+        },
+        {
+          "clue": "Andreas Almgren vann 2026 sitt första maraton någonsin, i New York, på tiden 2:06:01. Så här många sekunder var han från det svenska rekordet.",
+          "answer": "Vad är fyra?"
+        }
+      ]
+    },
+    {
+      "name": "Globalt",
+      "cards": [
+        {
+          "clue": "Den övergivna apungen Punch i Japan rörde hela världen när han kramade ett gosedjur från Ikea. Det här djuret föreställer gosedjuret.",
+          "answer": "Vad är en orangutang?"
+        },
+        {
+          "clue": "Nvidias vd Jensen Huang avgick i november 2026 efter en affär. Medier spekulerade i att han hade utsatts för den här spionmetoden, där någon förförs för att lämna ifrån sig hemligheter.",
+          "answer": "Vad är en honey trap?"
+        },
+        {
+          "clue": "I oktober 2026 blev Kelly Clarkson osams med en butik i Brooklyn, som enligt henne vägrade sälja det här föremålet för 15 000 dollar.",
+          "answer": "Vad är en sjungande fågel?"
+        },
+        {
+          "clue": "GTA 6 släpptes i november 2026 och utspelar sig bland annat i den fiktiva staden Vice City, som är inspirerad av den här staden i södra USA.",
+          "answer": "Vad är Miami?"
+        }
+      ]
+    }
+  ],
+  "final": {
+    "clue": "",
+    "answer": "",
+    "points": 1000
+  }
+}

@@ -48,8 +48,9 @@ function save(file, value) {
 
 await mkdir(DATA, { recursive: true });
 const saved = await readJson(GAME_FILE);
+// Har ingen ändrat eller importerat frågor på den här datorn används de som följer med spelet.
 const questions = await readJson(QUESTIONS_FILE)
-  ?? JSON.parse(await readFile(path.join(ROOT, 'fragor.exempel.json'), 'utf8'));
+  ?? JSON.parse(await readFile(path.join(ROOT, 'fragor.json'), 'utf8'));
 
 const game = new Game({ questions: checkQuestions(questions), saved: saved?.game });
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';

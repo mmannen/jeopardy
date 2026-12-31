@@ -128,7 +128,7 @@ test('spelet och spelarna finns kvar efter en omstart', async () => {
 test('sidorna finns, men inte sparade filer eller källkod', async () => {
   const get = url => fetch(`http://localhost:${PORT}${url}`);
   for (const url of ['/', '/tv', '/admin', '/js/nosleep.js', '/css/base.css']) assert.equal((await get(url)).status, 200, url);
-  for (const url of ['/data/fragor.json', '/fragor.exempel.json', '/server.js', '/..%2fserver.js', '/%2e%2e/data/spel.json', '/..%2fpublic-x/a.js']) {
+  for (const url of ['/fragor.json', '/data/fragor.json', '/fragor.exempel.json', '/server.js', '/..%2fserver.js', '/%2e%2e/data/spel.json', '/..%2fpublic-x/a.js']) {
     assert.equal((await get(url)).status, 404, url);
   }
 });
