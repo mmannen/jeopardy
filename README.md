@@ -31,10 +31,11 @@ Frågorna sparas i `data/`, som inte följer med till GitHub. Lägg inte in de r
 
 ## Regler
 
-- Sex kategorier med fem kort var, 100–500 poäng.
+- Upp till sex kategorier med upp till fem kort var, 100–500 poäng. Frågefilen bestämmer hur stort brädet blir, men alla kategorier ska ha lika många kort.
 - Rätt ger kortets poäng, och laget väljer nästa kort.
 - Fel ger minuspoäng och låser hela laget på det kortet. Det andra laget får chansen.
 - Svarar ingen rätt väljer samma lag igen.
+- Finalen är frivillig. Finns ingen finalfråga visar spelledaren vinnaren direkt från brädet.
 - I finalen gissar alla på ett tal. Det lag som är närmast får poängen, och ingen kan förlora några.
 - Spelledaren kan alltid ångra, ändra poäng och byta vilket lag som väljer.
 

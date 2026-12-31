@@ -2,7 +2,6 @@ import { connect, draw, html, number, signed, trusted } from './shared.js';
 import { play, unlockSound } from './sound.js';
 
 const $ = id => document.getElementById(id);
-const VALUES = [100, 200, 300, 400, 500];
 const [stage, room, scene, bar] = ['stage', 'room', 'scene', 'bar'].map($);
 let state = null;
 let info = null;
@@ -66,9 +65,9 @@ function sceneFor() {
   }
 
   if (phase === 'board') {
-    return html`<div class="board">
+    return html`<div class="board" style="--cols:${state.categories.length};--rows:${state.values.length}">
       ${state.categories.map(name => html`<div class="category ${name.length > 26 ? 'long' : ''}">${name}</div>`)}
-      ${VALUES.map((value, i) => state.categories.map((_, c) => state.used.includes(`${c}-${i}`)
+      ${state.values.map((value, i) => state.categories.map((_, c) => state.used.includes(`${c}-${i}`)
     ? html`<div class="cell used"></div>` : html`<div class="cell neon">${value}</div>`))}
     </div>`;
   }

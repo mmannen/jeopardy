@@ -1,7 +1,6 @@
 import { connect, draw, html, icon, number, signed, store, trusted } from './shared.js';
 
 const $ = id => document.getElementById(id);
-const VALUES = [100, 200, 300, 400, 500];
 const view = $('view');
 
 // Länken i QR-koden i terminalen bär koden. Ta bort den ur adressfältet direkt.
@@ -79,7 +78,9 @@ const secret = answer => html`<div class="secret"><div class="row"><span>Rätt s
 const showAnswerButton = () => html`<button type="button" class="wide" data-do="showAnswer" ${state.card.answerShown ? 'disabled' : ''}>
   ${state.card.answerShown ? 'Svaret visas på TV:n' : 'Visa svaret på TV:n'}</button>`;
 
-const missing = () => state.questions.categories.flatMap(c => c.cards).filter(card => !card.clue || !card.answer).length;
+const cards = () => state.questions.categories.flatMap(c => c.cards);
+const missing = () => cards().filter(card => !card.clue || !card.answer).length;
+const hasFinal = () => Boolean(state.questions.final.clue && state.questions.final.answer);
 
 // ---------- Sidor ----------
 
@@ -94,7 +95,7 @@ function lobbyPage() {
       <div class="pair choice">${state.teams.map((t, i) => html`
         <button type="button" data-team="${i}" data-do="picking" data-t="${i}" aria-pressed="${i === state.picking}">${t.label}</button>`)}</div></div>
     <button type="button" class="wide" data-page="questions">Frågor
-      <small>${missing() ? `${missing()} av 30 kort är inte klara` : 'Alla 30 kort är klara'}</small></button>
+      <small>${missing() ? `${missing()} av ${cards().length} kort är inte klara` : `Alla ${cards().length} kort är klara`}${!hasFinal() && ', ingen finalfråga'}</small></button>
     <div class="bottom">
       ${empty.length > 0 && html`<p>${empty.length === 2 ? 'Ingen har gått med än.' : `${empty[0].label} har inga spelare än.`}</p>`}
       <button type="button" class="wide yellow" data-do="start">Starta spelet</button>
@@ -109,23 +110,26 @@ const teamsEditor = () => state.teams.map((t, i) => html`<section class="people"
     ${!t.players.length && html`<li>Inga spelare än</li>`}</ul></section>`);
 
 function boardPage() {
-  const left = 30 - state.used.length;
+  const left = cards().length - state.used.length;
+  const early = left ? `Det är ${left} kort kvar. ` : '';
   return html`
     <div class="row"><h1 class="title">Välj kort</h1>
       <button type="button" class="tag" data-team="${state.picking}" data-do="picking" data-t="${1 - state.picking}" aria-label="${state.teams[state.picking].label} väljer. Byt lag.">
         ${state.teams[state.picking].label} väljer ${icon('swap', 18, 2.6)}</button></div>
     <div class="categories">${state.questions.categories.map((category, c) => html`<section><h2>${category.name}</h2>
-      <div class="cards">${VALUES.map((value, i) => {
+      <div class="cards">${state.values.map((value, i) => {
     const used = state.used.includes(`${c}-${i}`);
     const { clue, answer } = category.cards[i];
     return html`<button type="button" data-do="open" data-c="${c}" data-i="${i}" ${used ? 'disabled' : ''} class="${!used && (!clue || !answer) ? 'empty' : ''}"
           aria-label="${category.name} ${value}${used ? ', spelat' : !clue || !answer ? ', inte klart' : ''}">${used ? '' : value}</button>`;
   })}</div></section>`)}</div>
-    ${left === 0 && html`<p><b>Alla kort är spelade.</b> Dags för finalen.</p>`}
+    ${left === 0 && html`<p><b>Alla kort är spelade.</b> ${hasFinal() ? 'Dags för finalen.' : 'Dags att visa vinnaren.'}</p>`}
     <div class="bottom">${scores()}
-      <div class="pair">${undoButton()}<button type="button" class="wide" data-do="final" data-ask="${left ? `Det är ${left} kort kvar. Gå till finalen ändå?` : ''}">Gå till finalen</button></div>
+      <div class="pair">${undoButton()}${hasFinal()
+    ? html`<button type="button" class="wide" data-do="final" data-ask="${early && `${early}Gå till finalen ändå?`}">Gå till finalen</button>`
+    : html`<button type="button" class="wide" data-do="winner" data-ask="${early && `${early}Visa vinnaren ändå?`}">Visa vinnaren</button>`}</div>
       <div class="pair"><button type="button" class="wide" data-page="people">Spelare och lag</button><button type="button" class="wide" data-page="questions">Frågor</button></div>
-      <button type="button" class="wide" data-do="winner" data-ask="Avsluta utan final och visa vinnaren?">Avsluta utan final</button></div>`;
+      ${hasFinal() && html`<button type="button" class="wide" data-do="winner" data-ask="Avsluta utan final och visa vinnaren?">Avsluta utan final</button>`}</div>`;
 }
 
 function cardPage() {
@@ -217,9 +221,9 @@ const editor = {
     draw(view, html``);
     draw(view, html`<div class="head"><button type="button" class="back" data-page="game" aria-label="Tillbaka till spelet">${icon('back')}</button>
         <h1 class="title">Frågor</h1><span class="status" id="saved" role="status">Sparas direkt</span></div>
-      ${q.categories.map((category, c) => html`<details name="category"><summary>${category.name} <small>${category.cards.filter(k => k.clue && k.answer).length} av 5 klara</small></summary>
+      ${q.categories.map((category, c) => html`<details name="category"><summary>${category.name} <small>${category.cards.filter(k => k.clue && k.answer).length} av ${category.cards.length} klara</small></summary>
         <div class="edit">${field(`categories.${c}.name`, 'Kategorins namn', category.name, 40)}
-          ${category.cards.map((card, i) => html`<fieldset><legend>${VALUES[i]}</legend>
+          ${category.cards.map((card, i) => html`<fieldset><legend>${state.values[i]}</legend>
             ${field(`categories.${c}.cards.${i}.clue`, 'Ledtråd på TV:n', card.clue, 300, 3)}
             ${field(`categories.${c}.cards.${i}.answer`, 'Rätt svar', card.answer, 120)}</fieldset>`)}</div></details>`)}
       <details name="category"><summary>Final <small>närmast vinner</small></summary><div class="edit"><fieldset>

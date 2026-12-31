@@ -209,8 +209,52 @@ test('tal kan skrivas på flera sätt', () => {
 });
 
 test('frågefiler med fel form stoppas', () => {
-  assert.throws(() => checkQuestions({}), /6 kategorier/);
+  assert.throws(() => checkQuestions({}), /1–6 kategorier/);
+  assert.throws(() => checkQuestions({ categories: [] }), /1–6 kategorier/);
+  assert.throws(() => checkQuestions({ categories: [{ cards: [] }] }), /1–5 kort/);
   const short = questions();
   short.categories[2].cards.pop();
   assert.throws(() => checkQuestions(short), /Kategori 3/);
+});
+
+const resized = (categories, cards) => {
+  const q = questions();
+  q.categories = q.categories.slice(0, categories).map(c => ({ ...c, cards: c.cards.slice(0, cards) }));
+  return checkQuestions(q);
+};
+
+test('brädet blir så stort som frågefilen säger', () => {
+  const game = new Game({ questions: resized(4, 4) });
+  game.admin({ do: 'start' });
+  const view = game.publicView();
+  assert.equal(view.categories.length, 4);
+  assert.deepEqual(view.values, [100, 200, 300, 400]);
+  game.admin({ do: 'open', c: 3, i: 3 });
+  assert.equal(game.publicView().card.value, 400);
+  game.admin({ do: 'toBoard' });
+  assert.throws(() => game.admin({ do: 'open', c: 4, i: 0 }), /finns inte/);
+  assert.throws(() => game.admin({ do: 'open', c: 0, i: 4 }), /finns inte/);
+});
+
+test('brädets storlek går inte att byta mitt i ett spel, men texten går att ändra', () => {
+  const { game, admin } = setup();
+  admin('open', { c: 5, i: 4 });
+  assert.throws(() => admin('questions', { questions: resized(4, 4) }), /annat antal kort/);
+  assert.equal(game.questions.categories.length, 6);
+  const edited = questions();
+  edited.categories[5].cards[4].clue = 'ny text';
+  admin('questions', { questions: edited });
+  assert.equal(game.tvView().card.clue, 'ny text');
+  admin('restart', {});
+  admin('questions', { questions: resized(4, 4) });
+  assert.equal(game.publicView().categories.length, 4);
+});
+
+test('ett sparat spel börjar om när frågefilen har fått färre kort', () => {
+  const { game, admin } = setup();
+  admin('open', { c: 5, i: 4 });
+  const again = new Game({ questions: resized(4, 4), saved: JSON.parse(JSON.stringify(game)) });
+  assert.equal(again.publicView().phase, 'lobby');
+  assert.deepEqual(again.round.used, []);
+  assert.equal(Object.keys(again.players).length, 3);
 });
